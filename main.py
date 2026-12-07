@@ -1,9 +1,24 @@
 #importing lib
-from nicegui import ui 
+from pathlib import Path
+from nicegui import ui,app
 import sys
 
+#access the figures used in data review tab
 
-sys.path.append(r'C:\Users\Vaibhav\Desktop\Files\Imperial\ICAVY3\IA-GCS\Tab Functions') #you will need to change this to your system path of tab functions
+app.add_static_files(
+    '/data_review_graphs',
+    str(
+        Path(__file__).resolve().parent
+        / 'Tab Functions'
+        / 'data_review'
+        / 'data_review_graphs'
+    )
+)
+
+
+
+
+sys.path.append(r'C:\ICAV Ground Control Station\Imperial-Aeronautics-Ground-Control-Station\Tab Functions')
 
 #importing functions for each tab
 
