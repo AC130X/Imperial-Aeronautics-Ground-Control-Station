@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Real Map</title>
+    <link rel="stylesheet" href="./cesium/Widgets/widgets.css">
+    <link rel="stylesheet" href="./leaflet/dist/leaflet.css">
+
+    <link rel="stylesheet" href="./flight-map/cesium_map.css">
+
+    <script>
+        window.CESIUM_BASE_URL = new URL('./cesium/', window.location.href).href;
+    </script>
+    <script defer src="./cesium/Cesium.js"></script>
+    <script defer src="./leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+    <div id="map"></div>
+    <details id="flight-minimap" open hidden>
+        <summary>Flight map <span class="minimap-north">↑ N</span></summary>
+        <button id="flight-minimap-follow" type="button" aria-pressed="false">
+            Follow aircraft
+        </button>
+        <button id="flight-minimap-fit-track" type="button">Fit track</button>
+        <button id="flight-minimap-move" type="button"
+                title="Drag to move flight map" aria-label="Move flight map">
+            ✥
+        </button>
+        <div id="flight-minimap-canvas" aria-label="North-up flight map"></div>
+        <button id="flight-minimap-resize" type="button"
+                title="Drag to resize flight map" aria-label="Resize flight map">
+            ◢
+        </button>
+    </details>
+    <button id="flight-minimap-toggle" type="button"
+            aria-controls="flight-minimap" aria-expanded="true" hidden>
+        Hide flight map
+    </button>
+    <div id="map-overlays">
+        <div id="map-layer-status" role="status"></div>
+        <div id="flight-trajectory-status" role="status"></div>
+        <label id="flight-camera-controls" for="flight-camera-mode" hidden>
+            Camera
+            <select id="flight-camera-mode">
+                <option value="free" selected>Free</option>
+                <option value="follow">Follow</option>
+                <option value="chase">Chase</option>
+            </select>
+        </label>
+        <div id="flight-follow-settings" hidden>
+            <label>
+                <span>Distance</span>
+                <input id="flight-follow-distance" type="range"
+                       min="10" max="500" step="5" value="100"
+                       aria-label="Follow distance in metres">
+                <span id="flight-follow-distance-value">100 m</span>
+            </label>
+            <label>
+                <span>View angle</span>
+                <input id="flight-follow-pitch" type="range"
+                       min="15" max="75" step="1" value="30"
+                       aria-label="Follow downward angle in degrees">
+                <span id="flight-follow-pitch-value">30°</span>
+            </label>
+        </div>
+        <details id="flight-map-settings" hidden>
+            <summary>Map settings</summary>
+            <label>
+                <span>Wingspan (m)</span>
+                <input id="flight-wingspan" type="number" min="0" step="any"
+                       placeholder="Auto" title="Waiting for the aircraft model to load." disabled>
+            </label>
+            <label>
+                <span>Altitude offset (m)</span>
+                <input id="flight-altitude-offset" type="number" value="0" step="any">
+            </label>
+            <div class="flight-map-source-row">
+                <label for="flight-trajectory-source">Trajectory source</label>
+                <select id="flight-trajectory-source"></select>
+                <span class="flight-source-help">
+                    <button type="button" aria-label="About the selected trajectory source"
+                            aria-describedby="flight-trajectory-source-tooltip">i</button>
+                    <span id="flight-trajectory-source-tooltip"
+                          class="flight-source-tooltip" role="tooltip"></span>
+                </span>
+            </div>
+            <div class="flight-map-source-row">
+                <label for="flight-attitude-source">Attitude source</label>
+                <select id="flight-attitude-source" disabled>
+                    <option value="">—</option>
+                </select>
+                <span class="flight-source-help">
+                    <button type="button" aria-label="About the selected attitude source"
+                            aria-describedby="flight-attitude-source-tooltip">i</button>
+                    <span id="flight-attitude-source-tooltip"
+                          class="flight-source-tooltip" role="tooltip"></span>
+                </span>
+            </div>
+            <p id="flight-attitude-status" role="status" hidden></p>
+        </details>
+        <section id="flight-mode-legend" aria-labelledby="flight-mode-legend-title" hidden>
+            <strong id="flight-mode-legend-title">Flight modes</strong>
+            <p id="flight-current-mode" role="status">Current mode: No mode data</p>
+            <ul id="flight-mode-legend-items"></ul>
+        </section>
+    </div>
+    <div id="map-loading" role="status">
+        <span class="map-spinner" aria-hidden="true"></span>
+        <span>Loading map…</span>
+    </div>
+
+    <script type="module" src="./flight-map/main.js"></script>
+</body>
+</html>
