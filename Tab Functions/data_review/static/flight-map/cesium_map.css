@@ -1,0 +1,334 @@
+html,
+body,
+#map {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+#map-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #fff;
+    color: #334155;
+    font: 500 15px system-ui, sans-serif;
+}
+
+.map-spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #cbd5e1;
+    border-top-color: #315c9d;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#map-overlays {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+    pointer-events: none;
+}
+
+#map-layer-status,
+#flight-trajectory-status,
+#flight-camera-controls {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    font: 500 13px system-ui, sans-serif;
+}
+
+#flight-camera-controls {
+    pointer-events: auto;
+}
+
+#flight-camera-mode {
+    margin-left: 6px;
+    padding: 3px 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+#map-layer-status:empty {
+    display: none;
+}
+
+#flight-minimap {
+    position: absolute;
+    right: 12px;
+    bottom: 40px;
+    z-index: 5;
+    width: min(320px, calc(100% - 24px));
+    overflow: hidden;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#flight-minimap summary {
+    padding: 8px 10px;
+    cursor: pointer;
+    color: #334155;
+    font: 600 13px system-ui, sans-serif;
+}
+
+.minimap-north {
+    float: right;
+}
+
+#flight-minimap-canvas {
+    height: 190px;
+    background: #e8eef3;
+}
+
+#flight-minimap-follow,
+#flight-minimap-fit-track {
+    margin: 0 10px 8px;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+}
+
+#flight-minimap-follow[aria-pressed="true"] {
+    background: #1d4ed8;
+    color: white;
+}
+
+.minimap-aircraft-symbol {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 5px;
+    box-sizing: border-box;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #f97316;
+}
+
+.minimap-aircraft-icon.has-heading .minimap-aircraft-symbol {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(50% 0%, 100% 100%, 50% 75%, 0% 100%);
+    transform: rotate(var(--flight-yaw));
+}
+
+#flight-minimap-toggle {
+    position: absolute;
+    left: 12px;
+    bottom: 40px;
+    z-index: 6;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+}
+
+#flight-minimap-move,
+#flight-minimap-resize {
+    border: 0;
+    background: white;
+    color: #475569;
+    touch-action: none;
+    user-select: none;
+}
+
+#flight-minimap-move {
+    float: right;
+    margin-right: 8px;
+    padding: 4px 6px;
+    cursor: grab;
+}
+
+#flight-minimap-move:active {
+    cursor: grabbing;
+}
+
+#flight-minimap-resize {
+    display: block;
+    margin-left: auto;
+    padding: 0 6px;
+    line-height: 18px;
+    cursor: nwse-resize;
+}
+
+#flight-follow-settings {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    font: 500 13px system-ui, sans-serif;
+    pointer-events: auto;
+}
+
+#flight-follow-settings label {
+    display: grid;
+    grid-template-columns: 5em 110px 3.5em;
+    align-items: center;
+    gap: 8px;
+}
+
+#flight-follow-settings label+label {
+    margin-top: 4px;
+}
+
+#flight-follow-settings input {
+    width: 100%;
+    margin: 0;
+}
+
+#flight-map-settings {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    font: 500 13px system-ui, sans-serif;
+    pointer-events: auto;
+}
+
+#flight-map-settings summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#flight-map-settings > label,
+.flight-map-source-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+
+.flight-map-source-row {
+    position: relative;
+}
+
+.flight-source-help {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+}
+
+.flight-source-help button {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+    background: white;
+    color: #334155;
+    font: inherit;
+    font-weight: 700;
+    cursor: help;
+}
+
+.flight-source-help button:focus-visible {
+    outline: 2px solid #315c9d;
+    outline-offset: 2px;
+}
+
+.flight-source-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #1e293b;
+    color: white;
+    visibility: hidden;
+}
+
+.flight-source-help:not([data-dismissed]):is(:hover, :focus-within) .flight-source-tooltip {
+    visibility: visible;
+}
+
+#flight-wingspan,
+#flight-altitude-offset,
+#flight-attitude-source,
+#flight-trajectory-source {
+    box-sizing: border-box;
+    width: 5.5em;
+    padding: 3px 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font: inherit;
+}
+
+#flight-mode-legend {
+    max-height: min(180px, 30vh);
+    overflow-y: auto;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    font: 500 13px system-ui, sans-serif;
+    pointer-events: auto;
+}
+
+#flight-mode-legend-items {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    margin: 5px 0 0;
+    padding: 0;
+}
+
+#flight-mode-legend-items li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flight-mode-legend-swatch {
+    flex: 0 0 18px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+#flight-current-mode {
+    margin: 4px 0 0;
+    font-weight: 600;
+}
+
+#flight-mode-legend-items li[aria-current="true"] {
+    background: #dbeafe;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+#flight-mode-legend-items li[title] {
+    cursor: pointer;
+}
